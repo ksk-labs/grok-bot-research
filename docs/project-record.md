@@ -58,25 +58,29 @@
 - リポジトリ作成（muse-template v2.3.8 から生成）、脆弱性アラートと自動セキュリティ修正の有効化
 - README、AGENTS.md（プロジェクト固有化）、プロジェクト記録の開始
 - 第1回調査の統合: 情報源台帳（data/sources.json、全79件: 一次情報49・複数第三者13・単一第三者17）と仕様文書の初版（docs/grok-bot-spec.md、詳細は docs/grok-bot-spec-details.md）
+- 第2回調査の統合（2026-11-03）: 未読だった公式ドキュメント8ページを全て読了し公式ドキュメント全25ページの読了が完了。プラットフォーム横断収集（公式発表の追加1件、Marketplace テンプレート実読の追加1件（Haggle Bot）、Cursor フォーラム、YouTube 実例、第三者ブログと公開データセット、GitHub の skill 生態系）を実施し、台帳は全101件へ更新。設計推測の文書 docs/design-inference.md を新規作成
 
 ### 未実装
 
-- 公式ドキュメント未読8ページ（teams-and-enterprises、deployment、identity-and-access、private-networks、proxies、inference-hooks、security-faq、troubleshooting）の本文確認。取得制限（429）のため第1回では未読で、存在とタイトルは公式インデックスで確認済み
+- なし（公式ドキュメント未読8ページは第2回で読了し解消）。公開情報からは確定できない部分は仕様文書の第7節に残る（コンピュータの数値スペック、週次プールの絶対量、Bot 総数の上限、固定モデル名、汎用 API の仕様、テンプレートの有料可否・審査・更新伝播、beta／正式版の区別）
 
 ## 進捗
 
+- 2026-11-03: 第2回調査を実施。未読8ページ（teams-and-enterprises、deployment、identity-and-access、private-networks、proxies、inference-hooks、security-faq、troubleshooting）を全て読了し、仕様文書の詳細編へ第14節として反映した。プラットフォーム横断収集では公式発表1件（Grok Bot, now on more plans、2026-08-26）、Marketplace テンプレート実読1件（Haggle Bot）を追加し、Cursor フォーラムのスレッド5件（スタッフ回答を含む）、YouTube の実例動画、第三者ブログと公開データセット（X と Reddit のフィードバック1,173行の集計）、GitHub の skill 生態系（コミュニティ skill 集と出所監査、make-bot-ui の実物）を集め、詳細編へ第15節として反映した。台帳は全101件（新規22件）。設計推測は docs/design-inference.md に分離し、確定した事実と推測（根拠の情報源付き）を分けて記録した。私たちの環境構築への示唆は ai-base ゴールの hidden_files（grok-bot-design-implications-2026-11-03.md）に置いた。
 - 2026-11-03: 初版プッシュ（コミット afab485b9e8d731c3ddbdf8f90d6ce518c2e8274、trailer `Executor: subagent-coordination`）。check runs 4件（checks・release・taint・environment）すべて success、対象6ファイルのリモート blob とローカル算出値の一致を確認した。
 - 2026-11-03: プロジェクト開始。調査を3トラック（公式ドキュメント／公式発表とテンプレート構造／利用者の作成実例）に分けて実施し、統合まで完了。公式ドキュメント全25ページ中17ページを直接読了。主な確定事項: skill にファイル形式の公式仕様は無いこと、routine 上限（50件／記録20件／最短5分／レート300・200回/時）は公式明記があること、個人 Bot に description 欄は現行では無いこと、料金は週次共有プールであること。Dr Eggbot の公式性はページ形式で帰属表示が食い違うため確定できない、と記録した。
 
 ## 課題・問題
 
 - テンプレートページ等の動的ページは、テキスト取得だけでは読めない部分がある可能性がある。その場合はブラウザ担当への切り分けが必要になる。
-- 公式ドキュメントの取得で上流のレート制限（429）が発生した。時間を置いた再取得で解ける見込みだが、再試行は次アクションとして開始点付きで残す。
+- 公式ドキュメントの取得で上流のレート制限（429）が発生した件は、第2回（2026-11-03）で8ページ全ての再取得に成功し解消した。
+- 内部設計に関する主張（起床ルーター、メモリの内部上限等）は単一第三者（Builder.io の講演伝聞）に依存する部分が残る。docs/design-inference.md では格付けを明記し、断定はしていない。
 
 ## 次のアクション
 
 - [x] 第1回調査の統合: 情報源台帳（data/sources.json）と仕様文書（docs/grok-bot-spec.md）の初版を作成し、プッシュと checks 確認まで行う（担当: 統合役、2026-11-03 完了）
-- [ ] 公式ドキュメント未読8ページの再取得と、仕様文書・台帳への反映（開始点: 2026-11-04。429 が解けた時点で行う）（配線先: repo-doc:docs/project-record.md）
-- [ ] 深掘り: 公式テンプレート実物の取得可能性の確認（テンプレートの中身をファイルとして取得できるか。開始点: 第1回調査の統合が終わった時点）（配線先: repo-doc:docs/project-record.md）
-- [ ] 深掘り: bot 作成フローの画面単位の確認（作成時に何を聞かれ、何を既定値として渡されるか。公開ガイドとテンプレート構造からの裏取り。開始点: 第1回調査の統合が終わった時点）（配線先: repo-doc:docs/project-record.md）
+- [x] 公式ドキュメント未読8ページの再取得と、仕様文書・台帳への反映（2026-11-03 に前倒しで実施し完了。429 が解け、全25ページの読了が完了した）（配線先: repo-doc:docs/project-record.md）
+- [x] 深掘り: 公式テンプレート実物の取得可能性の確認（2026-11-03 確認済み。結論: 公式にはファイルとして取得する経路はなく、導入はアプリ内の Add to Grok Bot のみ。ただし skill は SKILL.md ファイルとしてコミュニティに流通しており（coolxeo/grok-bot-skills 等）、テンプレート由来 skill の写しは GitHub で読める）（配線先: repo-doc:docs/project-record.md）
+- [ ] 深掘り: bot 作成フローの画面単位の確認（第2回で公開情報からの裏取りは進んだ: 作成は名前＋最初のメッセージが実質であり、内部的には CreateAgent が name と description を取るという単一第三者の写しがある。ただし画面そのものの確認はログインが必要なため公開情報の範囲では未実施で、限界として残す。開始点: 第1回調査の統合が終わった時点）（配線先: repo-doc:docs/project-record.md）
 - [ ] 深掘り: 料金・枠・制限の公式記述の定期的な鮮度確認（公式ページの更新に追随する。開始点: 2026-12-01）（配線先: repo-doc:docs/project-record.md）
+- [ ] 設計推測の裏付けの再確認: docs/design-inference.md の推測のうち単一第三者に依存するもの（起床ルーター、メモリの内部上限、モデルルーターの他社モデル採用）について、公式の技術解説や追加の一次情報が出ていないかを確認する（開始点: 2026-12-01、料金の鮮度確認と同時に行う）（配線先: repo-doc:docs/project-record.md）
