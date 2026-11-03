@@ -1,0 +1,638 @@
+{
+  "description": "製品としての Grok Bot（xAI）の情報源台帳。grade は 1=一次情報で確定、2=複数第三者の一致、3=単一第三者。推測は主張側（仕様文書）にのみ置き、台帳には置かない。ローレン・タン氏の調査の台帳とは別物であり、混ぜない。",
+  "updated": "2026-11-03",
+  "sources": [
+    {
+      "id": "doc-llms-index",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント公式インデックス（llms.txt）",
+      "url": "https://docs.x.ai/llms.txt",
+      "grade": 1,
+      "note": "ページ構成の正本。第1回調査で構成を確認"
+    },
+    {
+      "id": "doc-overview",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: overview（製品概要、Bot 定義、共有コンピュータ、料金入口）",
+      "url": "https://docs.x.ai/grok-bot/overview",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-get-started",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: get-started（インストール、サインイン、最初の Bot 作成）",
+      "url": "https://docs.x.ai/grok-bot/get-started",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-use-cases",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: use-cases（役割別ユースケースと starter prompt）",
+      "url": "https://docs.x.ai/grok-bot/use-cases",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-mobile",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: mobile（iPhone / Android アプリ）",
+      "url": "https://docs.x.ai/grok-bot/mobile",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-bots",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: bots（Bot の作成・管理、primary Bot、メモリ、テンプレート、削除）",
+      "url": "https://docs.x.ai/grok-bot/bots",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-shared-bots",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: shared-bots（チーム共有 Bot、Collaborator / Manager、Slack 連携）",
+      "url": "https://docs.x.ai/grok-bot/shared-bots",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-chat-and-collaboration",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: chat-and-collaboration（メッセージ、音声チャット、グループチャット（2〜6 Bot）、Bot 間ハンドオフ）",
+      "url": "https://docs.x.ai/grok-bot/chat-and-collaboration",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-tag-on-x",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: tag-on-x（X で @bot をタグしてタスク化、地域制限）",
+      "url": "https://docs.x.ai/grok-bot/tag-on-x",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-files-and-results",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: files-and-results（添付制限、成果物、画像／動画生成、Pages、Library）",
+      "url": "https://docs.x.ai/grok-bot/files-and-results",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-computer-and-apps",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: computer-and-apps（共有クラウドコンピュータ、Connect apps、MCP、Bot 用メール、/workspace、Update/Recover/Reset）",
+      "url": "https://docs.x.ai/grok-bot/computer-and-apps",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-vault",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: vault（Vault（ログイン／カード／連絡先）、Secure Form）",
+      "url": "https://docs.x.ai/grok-bot/vault",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-skills-routines-and-automations",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: skills-routines-and-automations（skill と routine の仕様（入口ページ））",
+      "url": "https://docs.x.ai/grok-bot/skills-routines-and-automations",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-settings-and-notifications",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: settings-and-notifications（設定画面（General / Computer / Vault / Usage & Billing / Updates）、通知）",
+      "url": "https://docs.x.ai/grok-bot/settings-and-notifications",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-approvals-security-and-privacy",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: approvals-security-and-privacy（Auto Review、承認カード、Custom Rules、ローカル実行）",
+      "url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-teams-and-enterprises",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: teams-and-enterprises（チーム／Enterprise 管理者コントロール）",
+      "url": "https://docs.x.ai/grok-bot/teams-and-enterprises",
+      "grade": 1,
+      "note": "未読（429）。存在とタイトルは llms.txt で確認。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-deployment",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: deployment（組織へのデスクトップアプリ配布）",
+      "url": "https://docs.x.ai/grok-bot/deployment",
+      "grade": 1,
+      "note": "未読（429）。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-identity-and-access",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: identity-and-access（SSO / SCIM 等の ID 管理）",
+      "url": "https://docs.x.ai/grok-bot/identity-and-access",
+      "grade": 1,
+      "note": "未読（429）。要約は security にあり。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-private-networks",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: private-networks（プライベートネットワーク接続）",
+      "url": "https://docs.x.ai/grok-bot/private-networks",
+      "grade": 1,
+      "note": "未読（429）。要約は security / settings にあり。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-proxies",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: proxies（TLS 検査プロキシ設定）",
+      "url": "https://docs.x.ai/grok-bot/proxies",
+      "grade": 1,
+      "note": "未読（429）。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-computers",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: computers（管理者による VM の Recreate / Terminate、30日無活動での自動 Terminate）",
+      "url": "https://docs.x.ai/grok-bot/computers",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-inference-hooks",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: inference-hooks（推論リクエストを自組織のセキュリティサーバへ送るフック）",
+      "url": "https://docs.x.ai/grok-bot/inference-hooks",
+      "grade": 1,
+      "note": "未読（429）。要約は security にあり。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-security",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: security（アーキテクチャ、ネットワークポリシー、監査、データ保持、認証）",
+      "url": "https://docs.x.ai/grok-bot/security",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-security-faq",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: security-faq（セキュリティ FAQ）",
+      "url": "https://docs.x.ai/grok-bot/security-faq",
+      "grade": 1,
+      "note": "未読（429）。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-troubleshooting",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: troubleshooting（トラブルシューティング）",
+      "url": "https://docs.x.ai/grok-bot/troubleshooting",
+      "grade": 1,
+      "note": "未読（429）。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-faq",
+      "kind": "公式ドキュメント",
+      "title": "Grok Bot ドキュメント: faq（FAQ（モデル選択、料金、対応 OS 等））",
+      "url": "https://docs.x.ai/grok-bot/faq",
+      "grade": 1,
+      "note": "読了。ページの Updated は大半が 2026-10-28 / 2026-10-29"
+    },
+    {
+      "id": "doc-xsub-grok-bot",
+      "kind": "公式ドキュメント",
+      "title": "The X Subscription: grok-bot（The X Subscription での Grok Bot 同梱条件）",
+      "url": "https://docs.x.ai/x-subscription/grok-bot",
+      "grade": 1,
+      "note": "検索結果で確認、本文未読了"
+    },
+    {
+      "id": "doc-xsub-grok-bot-sign-in",
+      "kind": "公式ドキュメント",
+      "title": "The X Subscription: grok-bot-sign-in（Grok Bot サインイン）",
+      "url": "https://docs.x.ai/x-subscription/grok-bot-sign-in",
+      "grade": 1,
+      "note": "インデックスで存在確認のみ"
+    },
+    {
+      "id": "doc-xsub-referral-program",
+      "kind": "公式ドキュメント",
+      "title": "The X Subscription: referral-program（紹介プログラム（友人2週間 Premium 無料、紹介者は usage reset））",
+      "url": "https://docs.x.ai/x-subscription/referral-program",
+      "grade": 1,
+      "note": "検索結果で確認"
+    },
+    {
+      "id": "doc-xsub-pricing",
+      "kind": "公式ドキュメント",
+      "title": "The X Subscription: pricing（The X Subscription 料金表）",
+      "url": "https://docs.x.ai/x-subscription/pricing",
+      "grade": 1,
+      "note": "読了"
+    },
+    {
+      "id": "doc-xsub-usage-limits",
+      "kind": "公式ドキュメント",
+      "title": "The X Subscription: usage-limits（週次プール仕様）",
+      "url": "https://docs.x.ai/x-subscription/usage-limits",
+      "grade": 1,
+      "note": "読了"
+    },
+    {
+      "id": "news-introducing-grok-bot",
+      "kind": "公式発表",
+      "title": "Introducing Grok Bot（2026-08-11 発表）",
+      "url": "https://x.ai/news/introducing-grok-bot",
+      "grade": 1,
+      "note": "製品の位置づけ、提供形態、発表時点の料金記述"
+    },
+    {
+      "id": "news-grok-bot-for-enterprise",
+      "kind": "公式発表",
+      "title": "Grok Bot for Enterprise（2026-09-03 発表）",
+      "url": "https://x.ai/news/grok-bot-for-enterprise",
+      "grade": 1,
+      "note": "access / network / audit controls の追加"
+    },
+    {
+      "id": "news-team-bots",
+      "kind": "公式発表",
+      "title": "Team Bots（2026-09-28 発表）",
+      "url": "https://x.ai/news/team-bots",
+      "grade": 1,
+      "note": "本文は未取得（429）。検索結果スニペットのみで確認したため、主張への使用は限定"
+    },
+    {
+      "id": "site-bot",
+      "kind": "公式ページ",
+      "title": "Grok Bot 製品ページ（FAQ・価格表）",
+      "url": "https://x.ai/bot",
+      "grade": 1,
+      "note": "全 Bot が共有する永続クラウドコンピュータ、価格表 Premium $30 / Super $100 / Ultra $200"
+    },
+    {
+      "id": "guide-grok-bot-101",
+      "kind": "公式ガイド",
+      "title": "Grok Bot 101",
+      "url": "https://x.ai/bot/guides/grok-bot-101",
+      "grade": 1,
+      "note": "Bot の設定は3フィールド（名称は画像内にあり未読）、MCP・plugins・skills、働きかけの3経路、権限の設計"
+    },
+    {
+      "id": "guide-templates",
+      "kind": "公式ガイド",
+      "title": "Templates for Grok Bot",
+      "url": "https://x.ai/bot/guides/templates-for-grok-bot",
+      "grade": 1,
+      "note": "テンプレートに含まれるもの／含まれないもの、公開と導入の手順"
+    },
+    {
+      "id": "tpl-dr-eggbot-v2",
+      "kind": "公式テンプレート",
+      "title": "dr eggbot（Marketplace 版）",
+      "url": "https://x.ai/bot/marketplace/bots/dr-eggbot-v2",
+      "grade": 1,
+      "note": "Marketplace 長文形式。本文（指示文の構造）を直接読了。Price: 0 USD"
+    },
+    {
+      "id": "tpl-company-docs-q-a",
+      "kind": "公式テンプレート",
+      "title": "Company Docs Q&A",
+      "url": "https://x.ai/bot/marketplace/bots/company-docs-q-a",
+      "grade": 1,
+      "note": "Marketplace 長文形式。本文（指示文の構造）を直接読了。Price: 0 USD"
+    },
+    {
+      "id": "tpl-flora",
+      "kind": "公式テンプレート",
+      "title": "Flora: Plant Care Log",
+      "url": "https://x.ai/bot/marketplace/bots/flora",
+      "grade": 1,
+      "note": "Marketplace 長文形式。本文（指示文の構造）を直接読了。Price: 0 USD"
+    },
+    {
+      "id": "tpl-stalk-bot",
+      "kind": "公式テンプレート",
+      "title": "Stalk Bot",
+      "url": "https://x.ai/bot/marketplace/bots/stalk-bot",
+      "grade": 1,
+      "note": "Marketplace 長文形式。本文（指示文の構造）を直接読了。Price: 0 USD"
+    },
+    {
+      "id": "tpl-distro-bot",
+      "kind": "公式テンプレート",
+      "title": "Distro Bot",
+      "url": "https://x.ai/bot/marketplace/bots/distro-bot",
+      "grade": 1,
+      "note": "Marketplace 長文形式。本文（指示文の構造）を直接読了。Price: 0 USD"
+    },
+    {
+      "id": "tpl-product-idea-stress-test",
+      "kind": "公式テンプレート",
+      "title": "Product Idea Stress Test",
+      "url": "https://x.ai/bot/marketplace/bots/product-idea-stress-test",
+      "grade": 1,
+      "note": "Marketplace 長文形式。本文（指示文の構造）を直接読了。Price: 0 USD"
+    },
+    {
+      "id": "tpl-dr-eggbot-short",
+      "kind": "公式テンプレート",
+      "title": "dr eggbot（共有リンク形式）",
+      "url": "https://x.ai/bot/_jOdbfkB16zxu7MRcmReE",
+      "grade": 1,
+      "note": "同一名称・同一要約だが「third-party user が作成」と免責表示があり、Marketplace 版と帰属表示が食い違う"
+    },
+    {
+      "id": "tpl-forge",
+      "kind": "公式テンプレート",
+      "title": "Forge by Robert",
+      "url": "https://x.ai/bot/uF_uodOFUz9mdv6XDWE70",
+      "grade": 1,
+      "note": "テンプレート本文そのもの（格付けは第三者実例として扱う箇所あり）。本文の一部は検索結果・第三者経由"
+    },
+    {
+      "id": "tpl-wise-old-bot",
+      "kind": "公式テンプレート",
+      "title": "Wise Old Bot by Josh",
+      "url": "https://x.ai/bot/Dolfa9jSFeIgkZcEgq-zw",
+      "grade": 1,
+      "note": "テンプレート本文そのもの"
+    },
+    {
+      "id": "tpl-desk-doorbell",
+      "kind": "公式テンプレート",
+      "title": "Desk Doorbell by SPQRK",
+      "url": "https://x.ai/bot/Q_-PLlmHrV1l2h3Tk1ejJ",
+      "grade": 1,
+      "note": "テンプレート本文そのもの"
+    },
+    {
+      "id": "tpl-mailman",
+      "kind": "公式テンプレート",
+      "title": "Mailman（Wise Old Bot から誘導される後付けテンプレート）",
+      "url": "https://x.ai/bot/JpyZ_4XxyarEASAyt4OWJ",
+      "grade": 1,
+      "note": "存在の確認は Wise Old Bot 本文経由"
+    },
+    {
+      "id": "tpl-inbox-zero",
+      "kind": "公式テンプレート",
+      "title": "Inbox Zero Assistant",
+      "url": "https://x.ai/bot/JXz00YZCOTqsPlYqaFqKK",
+      "grade": 1,
+      "note": "リンクの存在は第三者記事経由で確認"
+    },
+    {
+      "id": "third-grokbottemplates-faq",
+      "kind": "第三者",
+      "title": "grokbottemplates.dev FAQ",
+      "url": "https://www.grokbottemplates.dev/faq",
+      "grade": 2,
+      "note": "テンプレートの範囲、skill/routine の切り分け、共有方法"
+    },
+    {
+      "id": "third-twitterapi-marketplace",
+      "kind": "第三者",
+      "title": "twitterapi.io: Grok Bot Marketplace 実測調査",
+      "url": "https://twitterapi.io/blog/grok-bot-marketplace",
+      "grade": 3,
+      "note": "公式 marketplace 90ページの parse。総数90、install count 全件0、GitHub 関連 repo 569件の集計"
+    },
+    {
+      "id": "third-grokindex-add-template",
+      "kind": "第三者",
+      "title": "grokindex.dev: テンプレート追加手順",
+      "url": "https://grokindex.dev/blog/how-to-add-a-grok-bot-template-step-by-step",
+      "grade": 2,
+      "note": "recipe の説明、共有コンピュータの制約、削除後もファイルが残る注意"
+    },
+    {
+      "id": "third-agora-install-facts",
+      "kind": "第三者",
+      "title": "agora: Grok Bot install facts",
+      "url": "https://github.com/layishsieger/agora/blob/HEAD/docs/agents/grok-bot-install-facts.md",
+      "grade": 2,
+      "note": "テンプレートで渡らないものの範囲、Duplicate の仕様、CreateAgent は公式経路でない指摘"
+    },
+    {
+      "id": "third-grokbotdev-templates",
+      "kind": "第三者",
+      "title": "grokbotdev: Grok Bot templates explained",
+      "url": "https://github.com/zeropointrepo/grokbotdev/blob/HEAD/content/news/grok-bot-templates-explained.md",
+      "grade": 2,
+      "note": "テンプレートの内訳、connectors の再接続"
+    },
+    {
+      "id": "third-botskillstack-create",
+      "kind": "第三者",
+      "title": "botskillstack: How to create a custom Grok Bot",
+      "url": "https://botskillstack.com/blog/how-to-create-custom-grok-bot",
+      "grade": 2,
+      "note": "作成手順、description の扱い（現行公式とは食い違う箇所あり）、上限値の提示"
+    },
+    {
+      "id": "third-cobusgreyling-research",
+      "kind": "第三者",
+      "title": "cobusgreyling/grok-bot-templates research",
+      "url": "https://github.com/cobusgreyling/grok-bot-templates/blob/HEAD/docs/research.md",
+      "grade": 2,
+      "note": "作成手順、テンプレート総数の時期別集計（130、110、56）"
+    },
+    {
+      "id": "third-flaviocopes",
+      "kind": "第三者",
+      "title": "Flavio Copes: Grok Bot 解説（2026-11-02 更新）",
+      "url": "https://flaviocopes.com/grok-bot/",
+      "grade": 2,
+      "note": "1 bot = 1 job の設計、共有プール、description 欄消失の指摘（公式と整合）"
+    },
+    {
+      "id": "third-eesel-review",
+      "kind": "第三者",
+      "title": "eesel AI: Grok Bot review",
+      "url": "https://www.eesel.ai/blog/grok-bot-review",
+      "grade": 2,
+      "note": "Teach a Task、Test run が実作業である警告、takeover"
+    },
+    {
+      "id": "third-nervegna",
+      "kind": "第三者",
+      "title": "Nervegna (Substack): Grok Bot for designers and product",
+      "url": "https://nervegna.substack.com/p/grok-bot-for-designers-and-product",
+      "grade": 2,
+      "note": "approval の設計、共有コンピュータの bleed 実例"
+    },
+    {
+      "id": "third-medium-routines",
+      "kind": "第三者",
+      "title": "Medium (promptmastershop): Grok Bot routines",
+      "url": "https://medium.com/@promptmastershop/grok-bot-routines-make-it-reliable-save-a-skill-then-schedule-it-8c279e66e153",
+      "grade": 2,
+      "note": "skill 化してから routine 化する推奨順序。approval card 30分失効は単一第三者として併記"
+    },
+    {
+      "id": "third-ultra-labs-guide",
+      "kind": "第三者",
+      "title": "ultra-labs.io: Grok Bot beginners guide",
+      "url": "https://ultra-labs.io/blog/grok-bot-beginners-guide-build-your-first-ai-team",
+      "grade": 3,
+      "note": "作成手順の解説"
+    },
+    {
+      "id": "third-claudecoworkcourse",
+      "kind": "第三者",
+      "title": "claudecoworkcourse: What are Grok Bots",
+      "url": "https://claudecoworkcourse.com/blog/what-are-grok-bots",
+      "grade": 3,
+      "note": "作成手順の解説"
+    },
+    {
+      "id": "third-boostwithai",
+      "kind": "第三者",
+      "title": "boostwithai: What is Grok Bot",
+      "url": "https://www.boostwithai.se/what-is-grok-bot/",
+      "grade": 3,
+      "note": "group chat の連携、削除の扱い、multi-account の数（他要約と食い違う）"
+    },
+    {
+      "id": "third-lennys-howiai",
+      "kind": "第三者",
+      "title": "Lenny's Newsletter: How I AI（Grok Bot 移行回）",
+      "url": "https://www.lennysnewsletter.com/p/how-i-ai-gpt-6-astra-is-a-banger",
+      "grade": 3,
+      "note": "利用実例。multi-account の数は他要約と食い違う"
+    },
+    {
+      "id": "third-template-kit",
+      "kind": "第三者",
+      "title": "grok-bot-template-kit（SKILL.md）",
+      "url": "https://github.com/tarasshyn/skills/blob/HEAD/skills/grok-bot-template-kit/SKILL.md",
+      "grade": 3,
+      "note": "テンプレート作成に API も file format もないという指摘。著者の site と同一内容のため単一として数える"
+    },
+    {
+      "id": "third-continuumcode-limits",
+      "kind": "第三者",
+      "title": "continuumcode: Grok Bot limits",
+      "url": "https://continuumcode.ai/guides/grok-bot-limits/",
+      "grade": 3,
+      "note": "上限値 50/50/20 等は xAI 未確認とする見解（本調査では公式ドキュメントで一部裏付けが取れた）"
+    },
+    {
+      "id": "third-munderdiffl-pricing",
+      "kind": "第三者",
+      "title": "munderdiffl.in: Grok Bot pricing",
+      "url": "https://munderdiffl.in/blog/grok-bot-pricing/",
+      "grade": 3,
+      "note": "2026-09 時点の料金表。現行公式価格表と世代が異なる"
+    },
+    {
+      "id": "third-justinmckelvey-pricing",
+      "kind": "第三者",
+      "title": "justinmckelvey.com: Grok Bot 料金の変遷",
+      "url": "https://justinmckelvey.com/blog/grok-bot",
+      "grade": 3,
+      "note": "2026-10-12 以降は新規最安が Premium $30 になったとする更新"
+    },
+    {
+      "id": "third-cursor-forum-skill-bug",
+      "kind": "第三者",
+      "title": "Cursor フォーラム: テンプレートで skill が届かない bug report",
+      "url": "https://forum.cursor.com/t/grok-bot-templates-preview-shows-skills-but-the-export-ships-skills-skills-are-never-delivered/169911",
+      "grade": 2,
+      "note": "複数利用者の再現報告、staff が tracking 中と回答"
+    },
+    {
+      "id": "third-mez-guide",
+      "kind": "第三者",
+      "title": "MEZ: GrokBot Setup Guide / Bot Templates (Notion)",
+      "url": "https://mezcorp.notion.site/GrokBot-Setup-Guide-Bot-Templates-3f47e41bed0b814c8b8ce60f73c1c7b5",
+      "grade": 3,
+      "note": "手作業テンプレート集。資料自身が working labels で検証済みではないと明記"
+    },
+    {
+      "id": "third-grokbotindex",
+      "kind": "第三者",
+      "title": "Grok Bot Index（独立 directory）",
+      "url": "https://grokbotindex.com/",
+      "grade": 3,
+      "note": "604 public templates、160 creators（2026-10-30 check）"
+    },
+    {
+      "id": "third-aibuilderclub-openbot",
+      "kind": "第三者",
+      "title": "AI Builder Club: Grok Bot vs building your own（OpenBot）",
+      "url": "https://www.aibuilderclub.com/blog/grok-bot-vs-building-your-own",
+      "grade": 3,
+      "note": "OpenBot（CopilotKit）の紹介と留保"
+    },
+    {
+      "id": "third-openbot-pmwasim",
+      "kind": "第三者",
+      "title": "pmwasim/OpenBot",
+      "url": "https://github.com/pmwasim/OpenBot",
+      "grade": 3,
+      "note": "同名の別プロジェクト（self-hostable alternative）"
+    },
+    {
+      "id": "third-opengrokbot",
+      "kind": "第三者",
+      "title": "wolfqing/opengrokbot",
+      "url": "https://github.com/wolfqing/opengrokbot/commit/c9bb45963ee2d8299048bece4a26ae14ac3b0e8e",
+      "grade": 3,
+      "note": "OpenClaw distribution としての再現。「clone ではない、recipe である」"
+    },
+    {
+      "id": "third-botroster",
+      "kind": "第三者",
+      "title": "mandarwagh9/botroster",
+      "url": "https://github.com/mandarwagh9/botroster/blob/HEAD/README.md",
+      "grade": 3,
+      "note": "独立した self-hostable 実装。xAI と無関係と明記"
+    },
+    {
+      "id": "third-rakazo",
+      "kind": "第三者",
+      "title": "elie222/rakazo",
+      "url": "https://github.com/elie222/rakazo",
+      "grade": 3,
+      "note": "open-source Grok Bot alternative。model と sandbox provider を選べる"
+    },
+    {
+      "id": "third-openmausbot",
+      "kind": "第三者",
+      "title": "OpenMausBot レビュー",
+      "url": "https://baeseokjae.github.io/posts/openmausbot-grok-bot-alternative/",
+      "grade": 3,
+      "note": "per-bot VM を売りにする再構築"
+    },
+    {
+      "id": "third-awesome-grokbot-mergisi",
+      "kind": "第三者",
+      "title": "mergisi/awesome-grokbot",
+      "url": "https://github.com/mergisi/awesome-grokbot/blob/HEAD/START.md",
+      "grade": 2,
+      "note": "copy-paste 型の代替配布（PROFILE.md を description へ）"
+    },
+    {
+      "id": "third-awesome-grok-bot-anil",
+      "kind": "第三者",
+      "title": "Anil-matcha/awesome-grok-bot",
+      "url": "https://github.com/anil-matcha/awesome-grok-bot/blob/HEAD/README.md",
+      "grade": 2,
+      "note": "full prompt + integrations + creator の list 型。182 prompts"
+    }
+  ]
+}
