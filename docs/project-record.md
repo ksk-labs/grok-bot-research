@@ -66,6 +66,7 @@
 
 ## 進捗
 
+- 2026-11-03: 第2回調査の統合をプッシュ（コミット 483b7686edd6608ec9ddc04892857286ac91aec9、trailer `Executor: subagent-investigation`）。check runs 4件（checks・release・taint・environment）すべて success。
 - 2026-11-03: 第2回調査を実施。未読8ページ（teams-and-enterprises、deployment、identity-and-access、private-networks、proxies、inference-hooks、security-faq、troubleshooting）を全て読了し、仕様文書の詳細編へ第14節として反映した。プラットフォーム横断収集では公式発表1件（Grok Bot, now on more plans、2026-08-26）、Marketplace テンプレート実読1件（Haggle Bot）を追加し、Cursor フォーラムのスレッド5件（スタッフ回答を含む）、YouTube の実例動画、第三者ブログと公開データセット（X と Reddit のフィードバック1,173行の集計）、GitHub の skill 生態系（コミュニティ skill 集と出所監査、make-bot-ui の実物）を集め、詳細編へ第15節として反映した。台帳は全101件（新規22件）。設計推測は docs/design-inference.md に分離し、確定した事実と推測（根拠の情報源付き）を分けて記録した。私たちの環境構築への示唆は ai-base ゴールの hidden_files（grok-bot-design-implications-2026-11-03.md）に置いた。
 - 2026-11-03: 初版プッシュ（コミット afab485b9e8d731c3ddbdf8f90d6ce518c2e8274、trailer `Executor: subagent-coordination`）。check runs 4件（checks・release・taint・environment）すべて success、対象6ファイルのリモート blob とローカル算出値の一致を確認した。
 - 2026-11-03: プロジェクト開始。調査を3トラック（公式ドキュメント／公式発表とテンプレート構造／利用者の作成実例）に分けて実施し、統合まで完了。公式ドキュメント全25ページ中17ページを直接読了。主な確定事項: skill にファイル形式の公式仕様は無いこと、routine 上限（50件／記録20件／最短5分／レート300・200回/時）は公式明記があること、個人 Bot に description 欄は現行では無いこと、料金は週次共有プールであること。Dr Eggbot の公式性はページ形式で帰属表示が食い違うため確定できない、と記録した。
