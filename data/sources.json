@@ -1,5 +1,5 @@
 {
- "description": "Grok Bot（xAI / SpaceXAI の製品）製品仕様調査の情報源台帳。第1回（2026-11-03）で79件を登録。第2回（同日）で未読だった公式ドキュメント8ページを全て読了し、プラットフォーム横断収集（フォーラム、動画、第三者ブログ、GitHub の skill 生態系、公式ニュース、Marketplace 追加1件）で新規情報源を追加した。grade は 1=一次情報（発行主体=xAI 自身）、2=複数第三者の一致、3=単一第三者。2026-11-06 の AQ-030・AQ-031 再確認で、Lee Robinson 講演（動画・書き起こし）とその解説3件、Cursor 公式のモデル解説ページ、Builder.io のレビュー記事を追加し、計108件とした。",
+ "description": "Grok Bot（xAI / SpaceXAI の製品）製品仕様調査の情報源台帳。第1回（2026-11-03）で79件を登録。第2回（同日）で未読だった公式ドキュメント8ページを全て読了し、プラットフォーム横断収集（フォーラム、動画、第三者ブログ、GitHub の skill 生態系、公式ニュース、Marketplace 追加1件）で新規情報源を追加した。grade は 1=一次情報（発行主体=xAI 自身の原文、または発言者本人の発言そのもの。第三者が掲載した動画でも、本人の映像・音声で発言を確認できる場合は、その発言については 1 とする。ただし第三者作成の書き起こし・字幕と、アップローダーのタイトル・説明・要約は、それ自体では 1 としない。発言内容の真否は格付けとは別の軸で扱う）、2=複数第三者の一致、3=単一第三者。2026-11-06 の AQ-030・AQ-031 再確認で、Lee Robinson 講演（動画・書き起こし）とその解説3件、Cursor 公式のモデル解説ページ、Builder.io のレビュー記事を追加し、計108件とした。",
  "updated": "2026-11-06",
  "sources": [
   {
@@ -816,15 +816,15 @@
    "title": "Stanford CS146S: How always-on agents work（Lee Robinson 講演動画）",
    "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
    "grade": 1,
-   "note": "2026-10-08 の講演。SpaceX の Lee Robinson 本人による Grok Bot のアーキテクチャ解説（ルーター＋キュー、沈黙の判断、メモリの層化、Temporal による耐久ワークフロー等）。講演者本人の発言そのもののため一次情報として扱う。AQ-031 の再確認（2026-11-06）で追加"
+   "note": "2026-10-08 の講演。SpaceX の Lee Robinson 本人による Grok Bot のアーキテクチャ解説（ルーター＋キュー、沈黙の判断、メモリの層化、Temporal による耐久ワークフロー等）。講演者本人の発言そのもののため、台帳冒頭の定義の発言者本人条項により grade 1 とする（掲載主体は Stanford／YouTube で第三者だが、格付けの対象は本人の発言であり、アップローダーのタイトル・説明は対象外）。AQ-031 の再確認（2026-11-06）で追加"
   },
   {
    "id": "transcript-lee-cs146s",
    "kind": "第三者",
    "title": "Transcript: How always-on agents work（Lee Robinson 講演の全文書き起こし）",
    "url": "https://www.peterp.me/transcripts/how-grok-bot-works/",
-   "grade": 1,
-   "note": "講演動画の書き起こし（第三者作成）。キューへの投入（commands will come in they get put into this queue）と1ターンへのまとめ、沈黙の判断（It knows when to be quiet）の発言を原文で確認。書き起こし本文に「100 facts」「4,000」の文言は無いことも確認。AQ-031 の再確認（2026-11-06）で追加"
+   "grade": 3,
+   "note": "講演動画の書き起こし（第三者作成）。キューへの投入（commands will come in they get put into this queue）と1ターンへのまとめ、沈黙の判断（It knows when to be quiet）の発言を原文で確認。書き起こし本文に「100 facts」「4,000」の文言は無いことも確認。AQ-031 の再確認（2026-11-06）で追加 格付けの是正（AQ-048、2026-11-06）: 本資料自体は第三者作成の書き起こしであり、書き起こし単独では grade 1 としない（発言についての grade 1 は動画側 video-lee-cs146s が担う）。本資料は発言の原文確認のための補助として grade 3（単一第三者）とする。"
   },
   {
    "id": "third-apurv-grok-bot-works",
