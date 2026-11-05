@@ -1,6 +1,6 @@
 {
- "description": "Grok Bot（xAI / SpaceXAI の製品）製品仕様調査の情報源台帳。第1回（2026-11-03）で79件を登録。第2回（同日）で未読だった公式ドキュメント8ページを全て読了し、プラットフォーム横断収集（フォーラム、動画、第三者ブログ、GitHub の skill 生態系、公式ニュース、Marketplace 追加1件）で新規情報源を追加した。grade は 1=一次情報（発行主体=xAI 自身）、2=複数第三者の一致、3=単一第三者。",
- "updated": "2026-11-03",
+ "description": "Grok Bot（xAI / SpaceXAI の製品）製品仕様調査の情報源台帳。第1回（2026-11-03）で79件を登録。第2回（同日）で未読だった公式ドキュメント8ページを全て読了し、プラットフォーム横断収集（フォーラム、動画、第三者ブログ、GitHub の skill 生態系、公式ニュース、Marketplace 追加1件）で新規情報源を追加した。grade は 1=一次情報（発行主体=xAI 自身）、2=複数第三者の一致、3=単一第三者。2026-11-06 の AQ-030・AQ-031 再確認で、Lee Robinson 講演（動画・書き起こし）とその解説3件、Cursor 公式のモデル解説ページ、Builder.io のレビュー記事を追加し、計108件とした。",
+ "updated": "2026-11-06",
  "sources": [
   {
    "id": "doc-llms-index",
@@ -809,6 +809,62 @@
    "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md",
    "grade": 3,
    "note": "第2回で取得。Grok Bot 上で動くプラグイン pstack の利用ガイド。/poteto-mode がプレイブックを選び他の skill を手順として実行する方式、検証と出荷、夜間実行（overnight contract、監査可能な decision log）等の章立て。製品仕様そのものではないが、Bot の上での指示書の書き方の実例として登録"
+  },
+  {
+   "id": "video-lee-cs146s",
+   "kind": "video",
+   "title": "Stanford CS146S: How always-on agents work（Lee Robinson 講演動画）",
+   "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
+   "grade": 1,
+   "note": "2026-10-08 の講演。SpaceX の Lee Robinson 本人による Grok Bot のアーキテクチャ解説（ルーター＋キュー、沈黙の判断、メモリの層化、Temporal による耐久ワークフロー等）。講演者本人の発言そのもののため一次情報として扱う。AQ-031 の再確認（2026-11-06）で追加"
+  },
+  {
+   "id": "transcript-lee-cs146s",
+   "kind": "第三者",
+   "title": "Transcript: How always-on agents work（Lee Robinson 講演の全文書き起こし）",
+   "url": "https://www.peterp.me/transcripts/how-grok-bot-works/",
+   "grade": 1,
+   "note": "講演動画の書き起こし（第三者作成）。キューへの投入（commands will come in they get put into this queue）と1ターンへのまとめ、沈黙の判断（It knows when to be quiet）の発言を原文で確認。書き起こし本文に「100 facts」「4,000」の文言は無いことも確認。AQ-031 の再確認（2026-11-06）で追加"
+  },
+  {
+   "id": "third-apurv-grok-bot-works",
+   "kind": "第三者",
+   "title": "How Grok Bot Works: Inside an Always-On AI Agent（Apurv Khare）",
+   "url": "https://apurvkhare.com/articles/ai/how-grok-bot-works/",
+   "grade": 3,
+   "note": "Lee 講演に基づく解説。ルーター＋会話ごとのキュー、沈黙の判断（SendToUser のみがユーザーへ届く）、メモリの層化（Profile は最大100事実・4,000文字）を講演の内容として伝える。AQ-031 の再確認（2026-11-06）で追加"
+  },
+  {
+   "id": "third-xiaohu-always-on-agents",
+   "kind": "第三者",
+   "title": "The SpaceXAI Team Shares Engineering Experience Building Grok Bot（xiaohu.ai）",
+   "url": "https://xiaohu.ai/en/article/stanford-always-on-agents/",
+   "grade": 3,
+   "note": "Lee 講演に基づく解説。Router and Session Queue（重複排除、1セッション1ターンの不変条件）と三層分離アーキテクチャを伝える。AQ-031 の再確認（2026-11-06）で追加"
+  },
+  {
+   "id": "third-franklinjavier-agent-loop",
+   "kind": "第三者",
+   "title": "How an agent loop works（Franklin Javier）",
+   "url": "https://franklinjavier.com/blog/how-always-on-agents-work/",
+   "grade": 3,
+   "note": "Lee 講演に基づく解説。講演のスライド由来として、プロファイルは最大100事実・4,000文字と伝える。講演日 2026-10-08 と動画内の章立て時刻も記録。AQ-031 の再確認（2026-11-06）で追加"
+  },
+  {
+   "id": "doc-cursor-models",
+   "kind": "公式ドキュメント",
+   "title": "Which AI models power Grok Bot?（Cursor ヘルプ）",
+   "url": "https://cursor.com/help/grok-bot/models",
+   "grade": 1,
+   "note": "タスクごとのバックエンド選択（第一者モデルまたは sub-processor リストの第三者モデル）、モデル選択肢の不存在、Opus 5.5 へのルーティングでもトークン単価は変わらない旨を公式に記載。AQ-031 の再確認（2026-11-06）で追加"
+  },
+  {
+   "id": "third-builderio-grokbot-review",
+   "kind": "第三者",
+   "title": "GrokBot is amazing. Here's why I stopped using it.（Builder.io ブログ）",
+   "url": "https://www.builder.io/blog/grokbot-review",
+   "grade": 3,
+   "note": "Lee 講演の内容として、起床のたびにモデルターンがかかることと、ターン後の背景パスによるプロファイル書き換え（最大100事実・4,000文字）を伝える。既存の third-builderio-one-week とは別記事。AQ-031 の再確認（2026-11-06）で追加"
   }
  ]
 }
