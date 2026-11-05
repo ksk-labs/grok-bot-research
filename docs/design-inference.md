@@ -36,12 +36,12 @@
 
 ### 推測
 
-- **[単一第三者] 全ての起床要因は1つのルーターを通ってその会話のキューに入り、1ターンずつ処理される。** 根拠: Builder.io の記事（third-builderio-one-week）が技術者 Lee の講演に基づくとして伝える内部設計。ユーザー、routine、webhook、他の Bot、背景作業の完了のいずれも同じ入口を通るという主張で、公式の「webhook は受理であって完了ではない」「routine の Test は実作業」等の振る舞いとは矛盾しない。ただし講演を伝える単一の第三者記事であり、公式の裏付けはない。
-- **[単一第三者] 起床したターンの冒頭で、モデルは「言うべきことがあるか（Anything worth saying?）」を判断し、沈黙（Quiet is allowed）が許される。ユーザーへ届くツールは SendToUser のみで、沈黙にもフルなモデルターンがかかる。** 根拠: 同じく Builder.io の記事。この仮説が正しければ、「routine が何も報告しない」場合でも usage は消費されることになり、公式の「短間隔 routine は1日で1週間分の usage を使い切ることがある」という警告（一次情報）と整合する。
+- **[複数第三者の一致] 全ての起床要因は1つのルーターを通ってその会話のキューに入り、1ターンずつ処理される。** 根拠: Lee Robinson 本人の Stanford CS146S 講演「How always-on agents work」（2026-10-08、video-lee-cs146s）の書き起こし（transcript-lee-cs146s）が「commands will come in they get put into this queue and then it calls the agent loop」「putting things into the queue in the back of the line」「three or four messages very quickly... batch those together. So, it's just one turn」と述べ、Apurv Khare（third-apurv-grok-bot-works）と xiaohu.ai（third-xiaohu-always-on-agents）の独立した解説も Router and Session Queue と会話ごとのキューを同じく伝える。Builder.io の記事（third-builderio-one-week）と合わせ、同一の講演を伝える第三者報告が複数一致する。ユーザー、routine、webhook、他の Bot、背景作業の完了のいずれも同じ入口を通るという主張は、公式の「webhook は受理であって完了ではない」「routine の Test は実作業」等の振る舞いとも矛盾しない。ただし共有の根は講演1件であり、公式ドキュメントの裏付けは依然ない。2026-11-06 の AQ-031 再確認で格付けを [単一第三者] から変更。
+- **[複数第三者の一致] 起床したターンの冒頭で、モデルは「言うべきことがあるか（Anything worth saying?）」を判断し、沈黙（Quiet is allowed）が許される。ユーザーへ届くツールは SendToUser のみ。** 根拠: 講演の書き起こし（transcript-lee-cs146s）が「it doesn't always immediately send you a message. It knows when to be quiet」と述べ、Apurv Khare（third-apurv-grok-bot-works）も「The agent then decides whether anything is worth saying: if yes, it calls SendToUser; if no, it stays quiet」と同じく伝える。**[推測] 沈黙の場合にもフルなモデルターンがかかるため usage は消費される。** 根拠: 講演の流れではターンは起床すれば走り、その末に発言の要否を判断する（Builder.io も「Every wake is a model turn」と述べる）。公式の「短間隔 routine は1日で1週間分の usage を使い切ることがある」という警告（一次情報）とも整合するが、usage 内訳の公式説明はなく、沈黙ターンの課金は未確認。2026-11-06 の AQ-031 再確認で、判断の部分の格付けを [単一第三者] から変更し、usage の部分を推測として分離。
 - **[複数第三者の一致] webhook 起床は「[routine]」ターンとして会話に入り、`<webhook_event>` ブロック（headers の content-type と user-agent、body_digest の sha256、body、timestamp_ms）を含む。webhook URL の形式は `https://api2.cursor.sh/automations/webhook/<id>`。** 根拠: pstack の make-bot-ui skill が cursor/plugins と複数ミラーで一致する内容（github-pstack-make-bot-ui）。公式ドキュメントの webhook 仕様（POST＋JSON＋Bearer key）とは矛盾せず、その内側の表現形式を補う。
 - **[推測] routine の内部表現は cron 形式のスケジュールであり、平文指定はその表示層である。** 根拠: design-a-grok-bot の写し（単一第三者）が routine 作成を update_state（target routine、action create）で行い、スケジュールを `44 8 * * 1-5` のような cron 形式で書く。公式 UI の平文表示と矛盾しない（平文→cron への変換層がある、という仮説）。
 - **[推測] Bot 同士の連携は専用のメッセージ経路（SendToAgent）で、相手 Bot の会話への投入として行われる。** 根拠: design-a-grok-bot の写し（単一第三者）が「他の Bot の routine はここからは書けない。新しい Bot へ SendToAgent で明示の指示を送り、相手に update_state を呼ばせる」と書く。グループチャットで Bot 同士が仕事を渡す公式発表（一次情報）とも整合する。キュー仮説（上記）と合わせると、Bot 間通信も「相手の会話キューへの投入」として一元化されている可能性が高い。
-- **[単一第三者] 各ターンの後に背景パスがメモリプロファイルを書き換える（最大100事実・4,000文字という上限の主張を含む）。** 根拠: Builder.io の記事。公式の「メモリは好み・ルール・事実・作業ログ要約を保持し、画面はなくチャットで訂正する」（一次情報）とは矛盾しないが、上限の数値（100事実・4,000文字）はこの記事だけの主張で未確認。
+- **[複数第三者の一致] 各ターンの後に背景パスがメモリプロファイルを書き換える（最大100事実・4,000文字という上限の主張を含む）。** 根拠: Builder.io の記事（third-builderio-one-week）に加え、Apurv Khare（third-apurv-grok-bot-works）が講演の内容として「Profile: Core facts about you, up to 100 facts in 4,000 characters」と、Franklin Javier（third-franklinjavier-agent-loop）が「The lecture's profile always enters the prompt, with up to 100 facts in 4,000 characters」と独立に同じ数値を伝える。公式の「メモリは好み・ルール・事実・作業ログ要約を保持し、画面はなくチャットで訂正する」（一次情報）とは矛盾しない。ただし共有の根は同一の講演1件であり、数値は講演のスライド由来の報告であって、講演の書き起こし本文には「100 facts」「4,000」の文言は現れない（2026-11-06 に書き起こし全文で確認）。公式ドキュメントに上限の数値の記載は依然ない。2026-11-06 の AQ-031 再確認で格付けを [単一第三者] から変更。
 
 ## 3. 権限と承認の流れ
 
@@ -98,7 +98,7 @@
 
 ### 推測
 
-- **[単一第三者] モデル選択は「タスクごとに最適なバックエンドを選ぶルーター」であり、第一者モデル以外（他社のモデルを含む）も候補になるという報道がある。** 根拠: aitoolanalysis のレビューが、Musk の発言（最適なバックエンドモデルを使い、他社のモデル名に言及）と The Information の報道、9to5Mac の「切り替えが始まった」という報道を伝える。ただし 2026-10-11 時点で xAI・Cursor の公式ページに該当モデルの記載はなく、公式には「第一者モデルと sub-processor リストの第三者モデルを使う」（一次情報、security-faq）までしか確定できない。モデル名の特定は未確認として扱う。
+- **[一次情報で確定] モデル選択は「タスクごとに最適なバックエンドを選ぶルーター」であり、第一者モデル以外（他社のモデルを含む）も候補になる。** 根拠: Cursor の公式ヘルプ「Which AI models power Grok Bot?」（doc-cursor-models）が「Grok Bot is not tied to a single model. For each task, it uses the backend model most likely to deliver the best outcome. That can be a first-party xAI model or a third-party model from a provider on the sub-processor list」と明記し、FAQ（doc-faq）も「routing a task to Opus 5.5 doesn't change what it costs you per token」と第三者モデルの具体名（Claude Opus 5.5）を例示する。2026-10-07 の Musk の発言（最適なバックエンドモデルを使い、Claude Opus 5.5・Midjourney・Suno に言及）と整合する。ただし実際にどのモデルがいつ使われるか（ライブの組み合わせ）は「The set of models changes over time」とされており、Opus 5.5 が現時点で実際に使われているかは未確認。2026-11-06 の AQ-031 再確認で格付けを [単一第三者] から変更。
 - **[単一第三者] 費用設計の原則は「アイドルはほぼ無料、活動は安く」で、常時オンの成立条件として提示されている。** 根拠: Builder.io の記事が伝える Lee の費用原則（"Always-on only works if idle agents are nearly free and active ones are cheap"）。hibernate の仕様（一次情報）や、沈黙にもターンがかかるという主張と合わせると、usage 設計は「起床回数×ターン単価」の管理が中心、という仮説が立つ。
 
 ## 7. 推測の一覧（根拠と反証条件）
@@ -106,20 +106,20 @@
 | # | 推測 | 根拠 | 格付け | 反証・確定の条件 |
 | --- | --- | --- | --- | --- |
 | 1 | Bot の状態はコンピュータ内のエージェント別ディレクトリにファイルとして置かれる | design-a-grok-bot の写しの内部パス記述、Dr Eggbot の automations 列挙運用 | 単一第三者＋推測 | 公式ドキュメントや実機での確認 |
-| 2 | 起床は単一ルーター＋会話キューで1ターンずつ処理される | Builder.io の講演伝聞 | 単一第三者 | 公式の技術解説の公開 |
-| 3 | 沈黙の判断にもモデルターンと usage がかかる | Builder.io、公式の usage 警告との整合 | 単一第三者＋推測 | usage 内訳の公式説明 |
+| 2 | 起床は単一ルーター＋会話キューで1ターンずつ処理される | Lee の講演（書き起こしで確認）＋複数解説の一致 | 複数第三者の一致 | 公式ドキュメントでの Router／Queue の明記 |
+| 3 | 沈黙の判断にもモデルターンと usage がかかる | 講演（書き起こしで確認）＋複数解説の一致、usage の部分は講演の流れと公式警告からの推測 | 複数第三者の一致（判断）＋推測（usage） | usage 内訳の公式説明 |
 | 4 | webhook 起床ターンは `<webhook_event>` ブロックを含む | make-bot-ui skill（複数ミラー一致） | 複数第三者の一致 | 公式 webhook 仕様の詳細公開 |
 | 5 | routine の内部表現は cron 形式 | design-a-grok-bot の写し | 単一第三者 | 公式の内部仕様の公開 |
 | 6 | Bot 間連携は相手の会話への投入として一元化されている | SendToAgent の記述、グループチャットの公式発表 | 推測 | 公式の技術解説の公開 |
-| 7 | メモリはターン後の背景パスが書き換える（上限の主張あり） | Builder.io | 単一第三者 | メモリ仕様の公式詳細 |
+| 7 | メモリはターン後の背景パスが書き換える（上限の主張あり） | 講演のスライド由来として複数解説が同じ数値を伝える | 複数第三者の一致 | メモリ仕様の公式詳細 |
 | 8 | 連携はバックエンド（トークン・ポリシー）とコンピュータ（操作）の二層 | OAuth 保持、IdP 対象外、MCP ポリシーの各公式記述の組み合わせ | 推測 | 公式アーキテクチャ図の公開 |
 | 9 | 指示書は persona／skill／routine の3層に分離するのが型 | テンプレート実物6件、公式の二層定義、第三者解説 | 推測（実物観察に基づく） | 反例となる公式テンプレートの出現 |
-| 10 | モデルルーターは他社モデルも候補にし得る | Musk 発言と報道の伝聞 | 単一第三者 | 公式ページでのモデル名の明記 |
+| 10 | モデルルーターは他社モデルも候補にし得る | Cursor 公式ヘルプと FAQ（Opus 5.5 を例示） | 一次情報で確定（他社モデルへのルーティング自体。ライブの組み合わせは未確認） | ライブで使われるモデルの組み合わせの公式開示 |
 
 ## 8. 確定できないまま残る設計上の問い
 
-- 起床ルーターとキューの実在と形（単一第三者に依存）。
-- メモリの内部表現と上限（100事実・4,000文字は単一第三者の主張）。
+- 起床ルーターとキューの実在と形（講演と複数の第三者報告で一致したが、公式ドキュメントの裏付けはまだない）。
+- メモリの内部表現と上限（100事実・4,000文字は講演のスライド由来として複数の第三者報告が一致するが、公式ドキュメントの記載はまだない）。
 - Bot 作成時の引数としての description と、現行仕様の「description 欄は無い」の関係。
 - usage の消費単価（ターン、ステップ、トークンの換算）と、沈黙ターンの扱い。
-- モデルの選択ロジックと、他社モデルの実際の採用範囲。
+- モデルの選択ロジックと、他社モデルの実際の採用範囲（他社モデルへのルーティング自体は公式に確定。ライブの組み合わせは未確認）。
