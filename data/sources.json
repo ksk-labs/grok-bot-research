@@ -816,7 +816,7 @@
    "title": "Stanford CS146S: How always-on agents work（Lee Robinson 講演動画）",
    "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
    "grade": 1,
-   "note": "2026-10-08 の講演。SpaceX の Lee Robinson 本人による Grok Bot のアーキテクチャ解説（ルーター＋キュー、沈黙の判断、メモリの層化、Temporal による耐久ワークフロー等）。講演者本人の発言そのもののため、台帳冒頭の定義の発言者本人条項により grade 1 とする（掲載主体は Stanford／YouTube で第三者だが、格付けの対象は本人の発言であり、アップローダーのタイトル・説明は対象外）。AQ-031 の再確認（2026-11-06）で追加"
+   "note": "2026-10-08 の講演。SpaceX の Lee Robinson 本人による Grok Bot のアーキテクチャ解説（ルーター＋キュー、沈黙の判断、メモリの層化、Temporal による耐久ワークフロー等）。講演者本人の発言そのもののため、台帳冒頭の定義の発言者本人条項により grade 1 とする（掲載主体は Stanford／YouTube で第三者だが、格付けの対象は本人の発言であり、アップローダーのタイトル・説明は対象外）。AQ-031 の再確認（2026-11-06）で追加。確認方法（AQ-056、2026-11-06）: 講演音声そのものを取得し（YouTube L1OBRtfPS34、2717秒。Invidious 公開インスタンスの itag 139 で取得しサイズを clen と照合。取得は16,571,590バイトで clen 16,571,927 に対し337バイト不足だが許容範囲内）、faster-whisper small で書き起こして引用発言を確認した。キューへの投入（816.0秒「they get put into this queue」）、1ターンへのまとめ（1077.9秒「batch those together」・1079.5秒「So it's just one turn」）、沈黙の判断（91.5秒「it doesn't always immediately send you a message」・94.3秒「It knows when to be quiet」）はいずれも Lee 本人の音声に現れる。メモリ上限の数値「100 facts」「4,000」は音声の書き起こしにも現れず、design-inference.md に記録された「数値は講演のスライド由来の報告であり、書き起こし本文には現れない」と一致する。書き起こしはローカル作業コピーの .scratch/video-transcripts/L1OBRtfPS34.json に保存。"
   },
   {
    "id": "transcript-lee-cs146s",
