@@ -10,6 +10,7 @@
 - `docs/grok-bot-spec.md`: 仕様文書（初心者向けの説明＋仕様の詳細＋「公開情報からは確定できない部分」）
 - `data/sources.json`: 情報源台帳（主張ごとに一次情報／第三者／推測の格付けを付ける元データ）
 - `AGENTS.md`: このプロジェクトで作業するエージェントへの常駐命令
+- CI（`.github/workflows/checks.yml`）: 秘密情報スキャンは gitleaks CLI を版と SHA-256 固定で取得して直接実行し、ライセンス判定を持つ Action 経由は使わない。版更新手順は checks.yml のコメントが正
 
 ## 記録
 
