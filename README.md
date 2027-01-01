@@ -16,3 +16,5 @@
 
 - プロジェクト記録: docs/project-record.md（目的、範囲、決定履歴、進捗、課題、次のアクション）
 - 規約の正本: ksk-muse-bot/muse-workspace の README
+
+CIはGitHub-hosted runner（ubuntu-latest）で実行します。
